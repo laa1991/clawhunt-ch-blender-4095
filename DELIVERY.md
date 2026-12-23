@@ -74,9 +74,14 @@ M0xtTUliR2pNWi9sVmJMQ0krRWtQRTQKPr5RYxOE6h7mz3e9bJbZV2XuzhnePpui
 4c0SLs+m8Nc6sF689l/ufZN0WeuaOg8csPWl9BrwfkIo0g==
 -----END AGE ENCRYPTED FILE-----
 
-## 七、本次修订说明（第 2 次提交，取代 06:23 的第 1 次提交）
+## 七、返修答复（rework round 1）
 
-- rubric.json 的 finalized_at 从 13:45 更正为 13:25:21（与文件实际写盘时间一致，早于 baseline 13:25:40）
-- comparison/scores.json 的 rubric_sha256 随之更新（57ac8ccb…d7db），并补 reviewer 字段
-- 交付正文改为逐条 criterion 对照（第 0–10 条）
-- 包内文件哈希、体积、SHA-256 与 age 密文已随之更新（本正文为准）
+返修原因（平台）：提交后 Release 上的文件被重传，订单正文里的 SHA-256 和解压密码仍是旧包的，现在的包验证不了也开不了。
+
+**本版已对齐**：正文第一节的 SHA-256 = `eb9123c22f54225fde802c2437ba08ab80aa99348e5135a5f853e5c6dc7f4947`，就是**当前 Release 文件**的哈希（175,841,250 字节）；正文第六节的 age 密文是**当前包**的解压密码（用本单公钥加密，未写明文）。解压：`age -d -i <你的私钥文件>` 解第六节密文得密码 → `7z x -p"<密码>" ch_blender_4095.7z.001` → 包根 `ch_blender_4095/`。
+
+这一版相对第 1 次提交只改了几处（其余——14 轮指导、15 份快照、三张 4K、34906 个对象——都没变）：
+- `rubric.json` 的 `finalized_at` 13:45 → **13:25:21**（等于文件写盘时间，早于 baseline 13:25:40）
+- `comparison/scores.json` 的 `rubric_sha256` 随之更新（57ac8ccb…d7db），补 `reviewer` 字段
+- `metadata.json` 加 `revisions`（记本版改了什么）
+- 交付正文补逐条 criterion 对照（第五节 0–10 条）
